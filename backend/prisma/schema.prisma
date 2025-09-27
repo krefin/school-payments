@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  student
+  admin
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  role      Role
+  studentId Int?     @unique
+  student   Student? @relation(fields: [studentId], references: [id])
+}
+
+model Student {
+  id       Int      @id @default(autoincrement())
+  nis      String   @unique
+  name     String
+  class    String
+  parent   String
+  user     User?
+  bills    Bill[]
+}
+
+model Bill {
+  id        Int       @id @default(autoincrement())
+  studentId Int
+  month     Int
+  year      Int
+  amount    Float
+  status    String    @default("Belum Bayar")
+  student   Student   @relation(fields: [studentId], references: [id])
+  payments  Payment[]
+}
+
+model Payment {
+  id     Int      @id @default(autoincrement())
+  billId Int
+  date   DateTime @default(now())
+  amount Float
+  method String
+  bill   Bill     @relation(fields: [billId], references: [id])
+}
+

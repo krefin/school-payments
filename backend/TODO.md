@@ -1,0 +1,4 @@
+- [x] Update prisma/schema.prisma to add User model with roles (student, admin)
+- [x] Run prisma migrate dev to apply schema changes
+- [x] Verify login functionality
+- [x] Add unit tests for auth routes (register and login)
