@@ -1,0 +1,4 @@
+- [x] Import axios instance in app/login/page.tsx
+- [x] Replace fetch with api.post in handleLogin
+- [x] Update response handling to use response.data
+- [x] Adjust error handling for axios
